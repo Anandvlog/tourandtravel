@@ -24,6 +24,7 @@ src/
   assets/                 # Static assets
   components/             # Reusable UI sections
     AppBanner.tsx          # Mobile app promotion
+    AuthPage.tsx           # Login, registration, and password-reset flow
     BookingWidget.tsx      # Ride-type selector and search form
     Footer.tsx             # Site footer
     Header.tsx             # Main site navigation
@@ -51,7 +52,7 @@ The location search, vehicle inventory, prices, and tour information are purpose
 
 ## Authentication
 
-The frontend includes login, account registration, password recovery, password reset, persistent demo session state, and field-level validation for email, Indian mobile numbers, names, password strength, confirmation, and terms acceptance.
+The frontend is protected by a client-side route guard: visitors without a session are sent directly to the login screen and cannot open the home experience until they sign in or register. It includes login, account registration, password recovery, password reset, persistent demo session state, and field-level validation for email, Indian mobile numbers, names, password strength, confirmation, and terms acceptance.
 
 The Google sign-in button begins a standards-based OAuth authorization redirect when `VITE_GOOGLE_CLIENT_ID` is available. Set it in a local `.env` file:
 

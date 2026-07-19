@@ -52,8 +52,9 @@ function App() {
     setNotice('You have been signed out safely.')
   }
 
-  if (showAuth) {
-    return <AuthPage initialMode={authMode} onBack={() => setShowAuth(false)} onAuthenticated={authenticate} />
+  // Route guard: the travel experience is private until a user session exists.
+  if (!userName || showAuth) {
+    return <AuthPage initialMode={authMode} allowBack={Boolean(userName)} onBack={() => setShowAuth(false)} onAuthenticated={authenticate} />
   }
 
   return (

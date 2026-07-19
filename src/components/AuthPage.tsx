@@ -6,6 +6,7 @@ type Errors = Record<string, string>
 
 interface AuthPageProps {
   initialMode: 'login' | 'register'
+  allowBack: boolean
   onBack: () => void
   onAuthenticated: (name: string) => void
 }
@@ -19,7 +20,7 @@ function passwordError(password: string) {
   return ''
 }
 
-function AuthPage({ initialMode, onBack, onAuthenticated }: AuthPageProps) {
+function AuthPage({ initialMode, allowBack, onBack, onAuthenticated }: AuthPageProps) {
   const [mode, setMode] = useState<AuthMode>(initialMode)
   const [errors, setErrors] = useState<Errors>({})
   const [message, setMessage] = useState('')
@@ -95,7 +96,7 @@ function AuthPage({ initialMode, onBack, onAuthenticated }: AuthPageProps) {
 
   return (
     <main className="auth-page">
-      <header className="auth-header"><button className="brand auth-brand" onClick={onBack} aria-label="Return to Roamly home"><span>R</span> ROAMLY</button><button className="back-button" onClick={onBack}>← Back to home</button></header>
+      <header className="auth-header">{allowBack ? <button className="brand auth-brand" onClick={onBack} aria-label="Return to Roamly home"><span>R</span> ROAMLY</button> : <span className="brand auth-brand"><span>R</span> ROAMLY</span>}{allowBack && <button className="back-button" onClick={onBack}>← Back to home</button>}</header>
       <section className="auth-layout">
         <aside className="auth-aside"><p className="eyebrow">TRAVEL, SIMPLIFIED</p><h1>{isRegister ? 'Your next great escape starts here.' : isForgot ? 'We’ll help you get back on the road.' : mode === 'reset' ? 'Create a new, secure password.' : 'Welcome back, traveller.'}</h1><p>One account for rides, rentals, handpicked packages, rewards, and trip tracking.</p><div className="auth-benefits"><span>✓ Secure bookings and payments</span><span>✓ Save traveller details and addresses</span><span>✓ Get exclusive Roamly offers</span></div></aside>
         <section className="auth-card" aria-label="Authentication">
