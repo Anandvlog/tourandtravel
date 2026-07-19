@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import AuthPage from './components/AuthPage'
 import AppBanner from './components/AppBanner'
 import BookingWidget from './components/BookingWidget'
 import Footer from './components/Footer'
@@ -10,6 +11,9 @@ import Services from './components/Services'
 import Tours from './components/Tours'
 
 function App() {
+  const [showAuth, setShowAuth] = useState(false)
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login')
+  const [userName, setUserName] = useState(() => localStorage.getItem('roamly-user') ?? '')
   const [from, setFrom] = useState('Silvassa')
   const [to, setTo] = useState('Surat')
   const [searched, setSearched] = useState(false)
@@ -26,9 +30,35 @@ function App() {
     setNotice(`${name} selected. Your estimated total is ready for checkout.`)
   }
 
+  function openLogin() {
+    setAuthMode('login')
+    setShowAuth(true)
+  }
+
+  function openRegister() {
+    setAuthMode('register')
+    setShowAuth(true)
+  }
+
+  function authenticate(name: string) {
+    localStorage.setItem('roamly-user', name)
+    setUserName(name)
+    setShowAuth(false)
+  }
+
+  function signOut() {
+    localStorage.removeItem('roamly-user')
+    setUserName('')
+    setNotice('You have been signed out safely.')
+  }
+
+  if (showAuth) {
+    return <AuthPage initialMode={authMode} onBack={() => setShowAuth(false)} onAuthenticated={authenticate} />
+  }
+
   return (
     <main>
-      <Header />
+      <Header userName={userName} onLogin={openLogin} onRegister={openRegister} onSignOut={signOut} />
       <Hero />
       <BookingWidget from={from} to={to} onFromChange={setFrom} onToChange={setTo} onSearch={searchRides} />
       {searched && <RideResults from={from} to={to} selectedVehicle={selectedVehicle} onChooseVehicle={chooseVehicle} />}

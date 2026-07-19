@@ -47,4 +47,16 @@ src/
 
 ## Demo notes
 
-The location search, vehicle inventory, prices, and tour information are purposeful frontend demo data. Connecting Google Maps, payments, authentication, notifications, real-time tracking, and a backend are the next production steps; see `FEATURES.md` for a feature map.
+The location search, vehicle inventory, prices, and tour information are purposeful frontend demo data. Connecting Google Maps, payments, notifications, real-time tracking, and a backend are the next production steps; see `FEATURES.md` for a feature map.
+
+## Authentication
+
+The frontend includes login, account registration, password recovery, password reset, persistent demo session state, and field-level validation for email, Indian mobile numbers, names, password strength, confirmation, and terms acceptance.
+
+The Google sign-in button begins a standards-based OAuth authorization redirect when `VITE_GOOGLE_CLIENT_ID` is available. Set it in a local `.env` file:
+
+```bash
+VITE_GOOGLE_CLIENT_ID=your-google-oauth-web-client-id.apps.googleusercontent.com
+```
+
+Register `http://localhost:5173/auth/google/callback` (and your production callback) in Google Cloud. A backend must securely exchange the returned authorization code, validate the identity token, create a session, and redirect the user back to the app. Never place a Google client secret in this frontend.
