@@ -5,9 +5,10 @@ interface RideResultsProps {
   to: string
   selectedVehicle: string
   onChooseVehicle: (name: string) => void
+  onContinue: () => void
 }
 
-function RideResults({ from, to, selectedVehicle, onChooseVehicle }: RideResultsProps) {
+function RideResults({ from, to, selectedVehicle, onChooseVehicle, onContinue }: RideResultsProps) {
   return (
     <section className="results" aria-live="polite">
       <div className="route-summary"><span className="route-line"><b></b><i></i></span><div><small>YOUR ROUTE</small><strong>{from} <span>→</span> {to}</strong><p>88 km · 1 hr 45 min · Includes all taxes, tolls extra</p></div><div className="green-quote">₹1,420 <small>starting fare</small></div></div>
@@ -18,6 +19,7 @@ function RideResults({ from, to, selectedVehicle, onChooseVehicle }: RideResults
           <div className="vehicle-bottom"><strong>₹{vehicle.price.toLocaleString('en-IN')}</strong><button onClick={() => onChooseVehicle(vehicle.name)}>{selectedVehicle === vehicle.name ? 'Selected' : 'Choose'}</button></div>
         </article>)}
       </div>
+      <button className="continue-booking" onClick={onContinue}>Continue with {selectedVehicle} <span>→</span></button>
     </section>
   )
 }

@@ -1,0 +1,25 @@
+@media (max-width: 850px) {
+  .self-drive, .customer-dashboard, .operations, .planner { margin-left: 20px; margin-right: 20px; }
+  .rental-grid, .customer-grid { grid-template-columns: 1fr 1fr; }
+  .active-trip { grid-column: span 2; }
+  .planner { grid-template-columns: 1fr; padding: 40px; gap: 28px; }
+}
+
+@media (max-width: 570px) {
+  .self-drive, .customer-dashboard, .operations, .planner { margin: 60px 12px 0; }
+  .rental-grid, .customer-grid { grid-template-columns: 1fr; }
+  .active-trip { grid-column: auto; }
+  .planner { padding: 31px 22px; }
+  .planner-copy h2, .dashboard-heading h2, .operations-top h2 { font-size: 31px; }
+  .planner-controls, .dashboard-actions { grid-template-columns: 1fr; }
+  .customer-dashboard { padding: 28px 18px; }
+  .dashboard-heading, .operations-top, .portal-title { align-items: flex-start; flex-direction: column; }
+  .dashboard-actions { grid-template-columns: 1fr 1fr; }
+  .role-tabs { overflow-x: auto; padding-bottom: 4px; }
+  .role-tabs button { white-space: nowrap; }
+  .portal-card { padding: 17px; }
+  .portal-stats { grid-template-columns: 1fr; margin: 17px 0; }
+  .portal-table > div { grid-template-columns: 1fr; gap: 4px; }
+  .checkout-card { padding: 25px 19px; }
+  .checkout-route > b { font-size: 14px; }
+}

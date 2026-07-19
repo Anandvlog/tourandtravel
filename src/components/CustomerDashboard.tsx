@@ -1,0 +1,7 @@
+interface CustomerDashboardProps { userName: string; bookingConfirmed: boolean }
+
+function CustomerDashboard({ userName, bookingConfirmed }: CustomerDashboardProps) {
+  return <section className="customer-dashboard" id="dashboard"><div className="dashboard-heading"><div><p className="eyebrow">YOUR TRAVEL DESK</p><h2>Good to see you, {userName.split(' ')[0]}.</h2></div><button>Manage profile →</button></div><div className="customer-grid"><article className="active-trip"><div><span className={bookingConfirmed ? 'status confirmed' : 'status'}>{bookingConfirmed ? 'CONFIRMED' : 'UPCOMING'}</span><h3>{bookingConfirmed ? 'Silvassa → Surat' : 'Mumbai Airport → Pune'}</h3><p>{bookingConfirmed ? 'Driver assignment starts shortly' : '26 Jul · Pickup at 08:30 AM'}</p></div><div className="trip-map"><span>●</span><i></i><b>●</b></div><button>{bookingConfirmed ? 'Track your ride →' : 'View trip →'}</button></article><article className="stat-card"><span>REWARD POINTS</span><strong>2,480</strong><p>Worth ₹248 in travel rewards</p><button>Redeem points →</button></article><article className="stat-card"><span>SAVED</span><strong>₹1,840</strong><p>Across 6 Roamly journeys</p><button>View trip history →</button></article></div><div className="dashboard-actions"><button>◷ Schedule a ride</button><button>✈ Airport transfer</button><button>⌁ Self-drive booking</button><button>◉ Support & safety</button></div></section>
+}
+
+export default CustomerDashboard
