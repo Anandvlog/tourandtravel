@@ -21,10 +21,29 @@ Open the local URL shown by Vite. For a production check, run `npm run build`.
 
 ```
 src/
-  App.tsx     # UI, demo data, and interactive booking state
-  App.css     # Component layout and responsive styling
-  index.css   # Global styles and fonts
+  assets/                 # Static assets
+  components/             # Reusable UI sections
+    AppBanner.tsx          # Mobile app promotion
+    BookingWidget.tsx      # Ride-type selector and search form
+    Footer.tsx             # Site footer
+    Header.tsx             # Main site navigation
+    Hero.tsx               # Landing-page hero section
+    RideResults.tsx        # Search results and vehicle cards
+    Services.tsx           # Airport, self-drive, business cards
+    Tours.tsx              # Curated tour package cards
+  data/
+    travelData.ts          # Demo vehicle, tour, and service data
+  types/
+    travel.ts              # Shared TypeScript domain models
+  App.tsx                  # Page composition and shared UI state
+  App.css                  # Visual styles for all MVP components
+  index.css                # Global styles and font imports
+  main.tsx                 # React entry point
 ```
+
+## Component design
+
+`App.tsx` owns the shared booking state (locations, search state, selected vehicle, and confirmation notice). It passes only the state and callbacks each child needs. Content that represents inventory or catalogue data lives in `data/travelData.ts`, while the shared data shapes live in `types/travel.ts`. This keeps UI sections small and makes it straightforward to replace demo data with API calls later.
 
 ## Demo notes
 
